@@ -197,40 +197,13 @@ git add .gitattributes
 
 ---
 
-## 📝 关键决策与坑（详见 fix_record.md）
 
-- ❌ **不要**把密钥写进 `config.json`：`api_key` 字段填 `${ENV_VAR}` 占位符
-- ❌ **不要**用 `conda run -n torch_demo ...`：会卡 "unexpected error"
-- ✅ Flask 必须 `threaded=True`：单轮 12-50s 会阻塞全站
-- ✅ `ContextVar` 跨 Flask 线程 + LangGraph threadpool 会失效：撤销 ACL 解决
-- ✅ `bridge.stream_turn` 用 text_buffer 累积 token，按行 flush 避免 ROUTE 行泄漏
-- ✅ 大文件（85MB PDF）走 Git LFS
-- ✅ 改 .py 必须 `taskkill //F //PID <flask_pid>` 后重启，Flask non-debug 不监听文件变更
 
----
 
-## 📈 Phase 进度
-
-| Phase | 内容 | Commit |
-|---|---|---|
-| 0 | 密钥外置 + Git init + LFS | `8b9ba45` |
-| 1 | 复制 agent_graph + 本地模型权重 | `8e1b516` |
-| 2 | bridge GRAPH→SSE + auth fix | `cfe0ad8` |
-| 3a | 撤销论文 ACL，admin 分权 | `41d8364` |
-| 4 | QA 悬浮输入框 + 丢弃 paper picker | `651dcb1` 等 |
-| 5 | 文献页分权 + 接真实入库 | `2f9dfd7` |
-| 6 | dashboard / settings 适配 RootConfig | `2d12e47` |
-| 7 | 收尾（Route D 占位 + 3d-hgs 补抽 + README/DEPLOY） | (本阶段) |
-
----
 
 ## 📄 相关文档
 
 - [DEPLOY.md](DEPLOY.md) — 详细部署 / 故障排查
-- [fix_record.md](fix_record.md) — 实战 bug 修复记录
-- [schedule.md](schedule.md) — v3 Phase 0-8 完整计划
-- [agent_data/paper_acl.json](agent_data/paper_acl.json) — Phase 3a ACL 撤销说明 + admin 操作清单
-
 ---
 
 ## 📜 License

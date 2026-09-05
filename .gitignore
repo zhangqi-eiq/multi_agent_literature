@@ -16,7 +16,8 @@ models
 # --- 嵌入的 git 仓库（从 qdrant 复制 bge-m3 时带过来的 .git）---
 */.git/
 agent_core/models/*/.git/
-
+fix_record.md
+schedule.md
 # --- Node / 前端构建产物 ---
 node_modules/
 
