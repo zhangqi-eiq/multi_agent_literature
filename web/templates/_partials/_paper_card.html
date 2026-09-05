@@ -1,0 +1,29 @@
+{# Single paper card; rendered server-side and reused by the
+   client-side ``papers.js`` via ``data-*`` attributes. #}
+<article class="paper-card" data-filename="{{ paper.filename }}">
+    <div>
+        <div class="paper-title">{{ paper.title[:60] if paper.title else paper.filename }}</div>
+        <div class="paper-caption">
+            👤 {{ paper.authors | join(', ') or '未知' }} ·
+            📂 {{ paper.subfields | join(', ') or '未分类' }}
+        </div>
+    </div>
+    <div>
+        {% if paper.has_md %}
+        <span class="badge badge-success">✓ 有详解</span>
+        {% else %}
+        <span class="badge badge-warning">无详解</span>
+        {% endif %}
+    </div>
+    <div>
+        {% if paper.is_open_source %}
+        <span class="badge badge-info">开源</span>
+        {% else %}
+        <span class="badge badge-neutral">闭源</span>
+        {% endif %}
+    </div>
+    <div></div>
+    <div class="paper-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="view" data-filename="{{ paper.filename }}">查看</button>
+    </div>
+</article>

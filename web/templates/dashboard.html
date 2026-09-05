@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}首页 · 文献管理智能体{% endblock %}
+
+{% block page_title %}文献管理智能体{% endblock %}
+{% block page_subtitle %}智能文献管理与分析系统 · 实时指标</br>
+<span class="help-text">数据源：<code>agent_core.dashboard_service</code> · schema_version {{ stats.version }}</span>{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero">
+    {% if not config.is_configured() %}
+    <h1>👋 欢迎使用</h1>
+    <p>请先前往「设置」页面完成初始配置，再开始扫描您的文献库。</p>
+    {% else %}
+    <h1>📚 智能文献管理</h1>
+    <p>您已经完成初始配置，可以开始扫描文献、生成详解或与智能体对话。</p>
+    {% endif %}
+    <div class="dashboard-actions">
+        <a class="btn btn-primary" href="{{ url_for('papers.index') }}">📖 文献列表</a>
+        <a class="btn btn-primary" href="{{ url_for('qa.index') }}">💬 开始问答</a>
+        <a class="btn btn-secondary" href="{{ url_for('settings.index') }}">⚙ 修改设置</a>
+    </div>
+</section>
+
+{# ============================================================
+   1. 文献概览
+   ============================================================ #}
+<section>
+    <h3 class="section-title">📌 文献概览</h3>
+    <div class="card-grid">
+        <div class="metric-card">
+            <span class="metric-label">文献总数（共享库）</span>
+            <span class="metric-value">{{ stats.papers.total }}</span>
+            <span class="metric-caption">PDF 文件：{{ stats.papers.pdf_files_on_disk }}</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">已生成详解</span>
+            <span class="metric-value">{{ stats.papers.with_md }}</span>
+            <span class="metric-caption">尚未生成 {{ stats.papers.no_md }} 篇</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">开源论文</span>
+            <span class="metric-value">{{ stats.papers.open_source }}</span>
+            <span class="metric-caption">已克隆代码 {{ stats.papers.with_code }} 篇</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Qdrant 入库</span>
+            <span class="metric-value">{{ stats.papers.with_qdrant }}</span>
+            <span class="metric-caption">含摘要 {{ stats.papers.has_abstract }} 篇</span>
+        </div>
+    </div>
+</section>
+
+<hr class="divider" />
+
+{# ============================================================
+   2. 三层覆盖
+   ============================================================ #}
+<section>
+    <h3 class="section-title">📊 三层知识库覆盖</h3>
+    <div class="card-grid">
+        <div class="metric-card">
+            <span class="metric-label">L1 · 源 PDF</span>
+            <span class="metric-value">{{ stats.layers.L1_pdfs }}</span>
+            <span class="metric-caption">shared_pdf/ 下的 PDF 文件数</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">L1 · full.md 抽取</span>
+            <span class="metric-value">{{ stats.layers.L1_full_mds }}</span>
+            <span class="metric-caption">抽取后的 Markdown 文档数</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">L2 · 详解 MD</span>
+            <span class="metric-value">{{ stats.layers.L2_detail_mds }}</span>
+            <span class="metric-caption">reader agent 生成的详解</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">L3 · KB JSON</span>
+            <span class="metric-value">{{ stats.layers.L3_kb_entries }}</span>
+            <span class="metric-caption">layer3_index.json 条目</span>
+        </div>
+    </div>
+</section>
+
+<hr class="divider" />
+
+{# ============================================================
+   3. Qdrant + KG
+   ============================================================ #}
+<section>
+    <h3 class="section-title">🗄 Qdrant 向量库 + 🕸 知识图谱</h3>
+    <div class="card-grid">
+        <div class="metric-card">
+            <span class="metric-label">Qdrant Collections</span>
+            <span class="metric-value">{{ stats.qdrant.agent_graph_collections }}</span>
+            <span class="metric-caption">prefix=<code>{{ stats.qdrant.url.rsplit('/', 1)[-1] if stats.qdrant.url else '' }}</code></span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Qdrant 总 points</span>
+            <span class="metric-value">{{ stats.qdrant.total_points }}</span>
+            <span class="metric-caption">所有 collections 累计向量数</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">KG 实体</span>
+            <span class="metric-value">{{ stats.kg.entities }}</span>
+            <span class="metric-caption">
+                {% if stats.kg.enabled %}
+                ✅ GraphRAG 已启用
+                {% else %}
+                ⚠ GraphRAG 关闭（features.graphrag=false）
+                {% endif %}
+            </span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">KG 关系 / 社区</span>
+            <span class="metric-value">{{ stats.kg.relations }} / {{ stats.kg.communities }}</span>
+            <span class="metric-caption">kg_relations · kg_communities</span>
+        </div>
+    </div>
+</section>
+
+<hr class="divider" />
+
+{# ============================================================
+   4. 服务健康
+   ============================================================ #}
+<section>
+    <h3 class="section-title">💚 服务健康</h3>
+    <div class="card-grid">
+        <div class="metric-card">
+            <span class="metric-label">Qdrant</span>
+            {% if stats.services.qdrant.status == 'ok' %}
+            <span class="status-pill status-ok">✓ 在线</span>
+            {% elif stats.services.qdrant.status == 'auth_fail' %}
+            <span class="status-pill status-warn">⚠ 认证失败</span>
+            {% else %}
+            <span class="status-pill status-down">✗ 离线</span>
+            {% endif %}
+            <span class="metric-caption"><code>{{ stats.services.qdrant.url }}</code></span>
+        </div>
+        {% if stats.services.ollama.url %}
+        <div class="metric-card">
+            <span class="metric-label">Ollama（本地）</span>
+            {% if stats.services.ollama.status == 'ok' %}
+            <span class="status-pill status-ok">✓ 在线</span>
+            <span class="metric-caption">模型：{{ stats.services.ollama.models | join(', ') if stats.services.ollama.models else '（无）' }}</span>
+            {% else %}
+            <span class="status-pill status-down">✗ 离线</span>
+            <span class="metric-caption"><code>{{ stats.services.ollama.url }}</code></span>
+            {% endif %}
+        </div>
+        {% endif %}
+        <div class="metric-card">
+            <span class="metric-label">LLM（云端 / 当前 backend）</span>
+            {% if stats.services.llm.status == 'ok' %}
+            <span class="status-pill status-ok">✓ 可达</span>
+            <span class="metric-caption"><code>{{ stats.services.llm.model }}</code></span>
+            {% elif stats.services.llm.status == 'auth_fail' %}
+            <span class="status-pill status-warn">⚠ Key 失败</span>
+            {% else %}
+            <span class="status-pill status-down">✗ 不可达</span>
+            {% endif %}
+        </div>
+    </div>
+    {% if stats.qdrant.error %}
+    <p class="help-text" style="color:#c00;">Qdrant 错误：{{ stats.qdrant.error }}</p>
+    {% endif %}
+</section>
+
+<hr class="divider" />
+
+<section>
+    <h3 class="section-title">📌 功能说明</h3>
+    <div class="feature-grid">
+        <article class="feature-card">
+            <h4>扫描文献</h4>
+            <p>扫描共享 PDF 目录，建立 layer3_index.json 索引，提取标题、作者、摘要、关键词、细分领域等元数据。</p>
+        </article>
+        <article class="feature-card">
+            <h4>解析详情</h4>
+            <p>第一层 PDF → Markdown（MinerU / PyMuPDF）+ 全量入库（Qdrant 向量化 + KG 实体抽取）。</p>
+        </article>
+        <article class="feature-card">
+            <h4>拉取代码</h4>
+            <p>根据开源链接自动克隆 GitHub 仓库到 <code>l2_dir/code/&lt;repo&gt;</code>。</p>
+        </article>
+        <article class="feature-card">
+            <h4>问答</h4>
+            <p>LangGraph 多智能体（主控 / 阅读 / 代码）按意图路由：layer3 元数据直查、RAG 检索、跨文献对比、代码阅读。</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

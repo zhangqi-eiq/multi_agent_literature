@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 · 文献管理智能体</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 60%, #ffffff 100%);
+        }
+        .register-shell {
+            width: min(440px, 92vw);
+            background: var(--color-bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+            border: 1px solid var(--color-border);
+            padding: 36px;
+        }
+        .register-shell h1 { margin: 0 0 4px; font-size: 22px; font-weight: 600; }
+        .register-shell p.sub { margin: 0 0 24px; color: var(--color-text-soft); font-size: 13px; }
+        .register-shell .form-field { margin-bottom: 14px; }
+        .register-shell button[type="submit"] { margin-top: 8px; }
+        .register-error {
+            background: #fef2f2; color: #b91c1c;
+            border: 1px solid #fecaca; border-radius: var(--radius-md);
+            padding: 10px 12px; font-size: 13px; margin-bottom: 16px;
+        }
+        .register-disabled {
+            background: #fffbeb; color: #92400e;
+            border: 1px solid #fde68a; border-radius: var(--radius-md);
+            padding: 12px 14px; font-size: 13px; margin-bottom: 16px;
+        }
+        .register-hint {
+            margin-top: 18px; padding-top: 14px;
+            border-top: 1px dashed var(--color-border);
+            color: var(--color-text-faint); font-size: 12px; text-align: center;
+        }
+        .register-brand {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 20px; color: var(--color-primary); font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <main class="register-shell">
+        <div class="register-brand">📚 文献管理智能体</div>
+        <h1>注册新账号</h1>
+        <p class="sub">加入文献管理智能体，开启研究新体验</p>
+
+        {% if disabled %}
+        <div class="register-disabled">⚠ {{ error }}</div>
+        <p class="register-hint"><a href="{{ url_for('auth.login') }}">返回登录</a></p>
+        {% else %}
+
+        {% if error %}
+        <div class="register-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('auth.register') }}">
+            <div class="form-field">
+                <label for="username">账号</label>
+                <input
+                    type="text" id="username" name="username"
+                    value="{{ username }}" autocomplete="username"
+                    minlength="3" maxlength="32"
+                    pattern="[\w\-一-龥]{3,32}"
+                    title="3~32 位，允许字母 / 数字 / 下划线 / 中划线 / 中文"
+                    autofocus required
+                />
+            </div>
+
+            <div class="form-field">
+                <label for="password">密码</label>
+                <input
+                    type="password" id="password" name="password"
+                    autocomplete="new-password"
+                    minlength="8" maxlength="128"
+                    required
+                />
+                <span class="help-text">密码至少 8 位</span>
+            </div>
+
+            <div class="form-field">
+                <label for="confirm">确认密码</label>
+                <input
+                    type="password" id="confirm" name="confirm"
+                    autocomplete="new-password"
+                    minlength="8" maxlength="128"
+                    required
+                />
+            </div>
+
+            <div class="form-field">
+                <label for="invite">邀请码（可选）</label>
+                <input
+                    type="text" id="invite" name="invite"
+                    placeholder="如未收到邀请码可留空"
+                />
+                <span class="help-text">仅作审计记录，不强制验证</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">注 册</button>
+        </form>
+
+        <p class="register-hint">已有账号？<a href="{{ url_for('auth.login') }}">立即登录</a></p>
+        {% endif %}
+    </main>
+</body>
+</html>

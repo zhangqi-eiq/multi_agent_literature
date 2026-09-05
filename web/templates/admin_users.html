@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}用户管理 · 文献管理智能体{% endblock %}
+
+{% block page_title %}👥 用户管理{% endblock %}
+{% block page_subtitle %}管理员专属：查看所有用户、改 role、停用、重置密码{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="btn-row" style="margin-bottom:12px;">
+        <button type="button" class="btn btn-ghost" id="refresh-users">🔄 刷新</button>
+        <span class="help-text" style="margin-left:auto;">当前账号：<strong>{{ current_user.username }}</strong>（{{ current_user.role }}）</span>
+    </div>
+    <div id="users-error" class="status-pill status-warn" style="display:none;"></div>
+    <table class="data-table" id="users-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>用户名</th>
+                <th>Role</th>
+                <th>状态</th>
+                <th>最后登录</th>
+                <th>创建时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody id="users-tbody">
+            <tr><td colspan="7" style="text-align:center;color:#999;">加载中...</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="card" id="reset-token-card" style="display:none;">
+    <h3>🔑 重置密码 Token</h3>
+    <p class="help-text">把这个链接发给用户；用户点开后即可设置新密码。Token 24h 内有效，使用一次后失效。</p>
+    <pre class="json-view" id="reset-token-json"></pre>
+    <div class="btn-row" style="margin-top:8px;">
+        <button type="button" class="btn btn-primary" id="copy-reset-link">📋 复制链接</button>
+        <button type="button" class="btn btn-ghost" id="close-reset-card">关闭</button>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin_users.js') }}"></script>
+{% endblock %}

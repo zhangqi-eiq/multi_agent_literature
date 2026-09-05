@@ -1,0 +1,16 @@
+{
+  "// 说明": "2026-09-04 Phase 3a：所有人全可见，只通过管理员门控 API/账号/L2 构建。",
+  "// 设计": "普通用户可读全部 5 篇 + 检索全部；不可改 API / 不可管理账号 / 不可触发 L2 构建",
+
+  "_default": ["*"],
+  "by_role":     { "admin": ["*"], "user": ["*"] },
+  "by_username": { "abc": ["*"] },
+
+  "_admin_only_actions": [
+    "POST /settings/api（修改 API key / model / 路径 / 高级参数）",
+    "POST /settings/api/paths（修改 per-user paths）",
+    "POST /papers/api/upload, parse, parse-pdf, scan, rescan, pull（文献库管理）",
+    "POST /admin/api/users（账号管理）",
+    "「重建知识图谱」按钮（build_graphrag 全量触发）"
+  ]
+}

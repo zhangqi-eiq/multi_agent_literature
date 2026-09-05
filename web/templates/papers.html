@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}文献管理 · 文献管理智能体{% endblock %}
+
+{% block extra_head %}
+<!-- M3 P1-8：PDF.js（仅 papers 页面按需加载） -->
+<script defer src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.mjs" type="module"
+        crossorigin="anonymous"></script>
+{% endblock %}
+
+{% block page_title %}📖 文献列表{% endblock %}
+{% block page_subtitle %}
+{% if is_admin %}
+扫描、解析与拉取论文 / 代码
+{% else %}
+查看文献与生成摘要
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if not config.is_configured() %}
+<div class="empty-state">
+    <p>⚠ 请先在「设置」页面完成初始配置后再使用此功能。</p>
+    <a class="btn btn-primary" href="{{ url_for('settings.index') }}">前往设置</a>
+</div>
+{% else %}
+{# ============================================================
+   Phase 5：admin 看到全部按钮，普通用户只看到「刷新」
+   ============================================================ #}
+<div class="btn-row" id="papers-actions">
+    {# ---- 全部登录用户都能用 ---- #}
+    <button class="btn btn-ghost" data-action="refresh">🔄 刷新页面</button>
+
+    {% if is_admin %}
+    <button class="btn btn-primary" data-action="scan">🔍 扫描新文献</button>
+    <button class="btn btn-secondary" data-action="rescan-all">🔄 全部重新扫描</button>
+    <span class="parser-backend-group" title="PDF 第一层解析后端（auto：有 Token 走 MinerU，否则本地 PyMuPDF）">
+        <label class="parser-backend-label">⚙ 后端</label>
+        <select id="parser-backend-select" class="parser-backend-select" title="PDF 解析后端">
+            <option value="auto">🤖 自动</option>
+            <option value="local">📚 本地 PyMuPDF</option>
+            <option value="mineru">🌐 MinerU 精准解析</option>
+        </select>
+    </span>
+    <button class="btn btn-secondary" data-action="parse-pdf">📄 解析第一层</button>
+    <button class="btn btn-secondary" data-action="ingest" title="全量入库（PDF→md→Qdrant→layer3→KG）">⚡ 全量入库</button>
+    <button class="btn btn-secondary" data-action="parse">📝 解析详情</button>
+    <button class="btn btn-secondary" data-action="pull">📥 拉取代码</button>
+    <button class="btn btn-warning" data-action="rebuild-kg" title="全量重建 KG（20-40min，仅 admin）">🕸 重建知识图谱</button>
+    <label class="btn btn-secondary" for="papers-upload-input" title="上传 PDF 文件">
+        ⬆ 上传 PDF
+        <input type="file" id="papers-upload-input" accept="application/pdf" multiple style="display:none;" />
+    </label>
+    {% else %}
+    {# ---- 普通用户：显示一行提示 ---- #}
+    <span class="role-hint" style="font-size:12px;color:var(--color-text-soft);align-self:center;">
+        👁 你正在以普通用户身份浏览文献（只读模式）；写入/上传/重建等操作仅对管理员开放。
+    </span>
+    {% endif %}
+</div>
+
+<div id="upload-result" class="upload-result" style="display:none;"></div>
+
+<div class="layer-status" id="layer-status">
+    <span class="status-pill status-neutral" id="layer-status-pill">三层状态加载中...</span>
+    <span class="layer-detail" id="layer-status-detail"></span>
+    {% if is_admin %}
+    <button type="button" class="btn btn-ghost btn-sm" data-action="key-data" id="key-data-btn">🔑 关键数据</button>
+    {% endif %}
+</div>
+
+<div id="papers-progress" style="display:none;">
+    <div class="progress"><div class="progress-bar" id="papers-progress-bar" style="width:0%"></div></div>
+    <p class="help-text" id="papers-progress-text" style="margin-top:8px;color:var(--color-text-soft);"></p>
+</div>
+
+<hr class="divider" />
+
+<input type="search" id="papers-search" class="search-input" placeholder="🔍 输入标题、作者或关键词进行筛选" />
+
+<h3 class="section-title">📚 文献列表 (<span id="papers-count">0</span> 篇)</h3>
+
+<div class="paper-list" id="paper-list">
+    {% for paper in papers %}
+    {% include "_partials/_paper_card.html" %}
+    {% endfor %}
+</div>
+
+<div class="pagination" id="pagination">
+    <button class="btn btn-secondary btn-sm" data-page="prev">◀ 上一页</button>
+    <select class="search-input" id="page-select" style="max-width:160px;"></select>
+    <button class="btn btn-secondary btn-sm" data-page="next">下一页 ▶</button>
+</div>
+
+<div id="empty-state" class="empty-state" style="display:none;">
+    <p>暂无文献，请点击「扫描新文献」按钮开始扫描。</p>
+</div>
+
+<template id="paper-card-template">
+    <div class="paper-card" data-filename="">
+        <div>
+            <div class="paper-title"></div>
+            <div class="paper-caption"></div>
+        </div>
+        <div class="paper-badges">
+            <span class="badge badge-neutral">--</span>
+        </div>
+        <div class="paper-badges">
+            <span class="badge badge-neutral">--</span>
+        </div>
+        <div></div>
+        <div class="paper-actions">
+            <button class="btn btn-secondary btn-sm" data-action="view">查看</button>
+        </div>
+    </div>
+</template>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Phase 5：admin-only 按钮条件渲染的兜底（前端再判一次）
+    window.IS_ADMIN = {{ 'true' if is_admin else 'false' }};
+</script>
+<script src="{{ url_for('static', filename='js/papers.js') }}"></script>
+{% endblock %}

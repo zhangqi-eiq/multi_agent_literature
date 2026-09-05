@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.2.0",
+  "// 三角色 LLM 配置": "当前都用 deepseek-v4-flash，通过 system prompt 饰演不同角色。api_key 支持 ${ENV_VAR} 语法从环境变量读取（推荐），env 优先 fallback 默认值。",
+  "controller_model": {
+    "api_key": "${DEEPSEEK_API_KEY}",
+    "model": "deepseek-v4-flash",
+    "base_url": "https://api.deepseek.com/v1"
+  },
+  "reader_model": {
+    "api_key": "${DEEPSEEK_API_KEY}",
+    "model": "deepseek-v4-flash",
+    "base_url": "https://api.deepseek.com/v1"
+  },
+  "coder_model": {
+    "api_key": "${DEEPSEEK_API_KEY}",
+    "model": "deepseek-v4-flash",
+    "base_url": "https://api.deepseek.com/v1"
+  },
+  "// 通用 LLM 参数": "抑制幻觉，忠诚于原始文件。三套独立 temperature，路由时也复用 controller_model + controller_temperature。",
+  "controller_temperature": 0.2,
+  "reader_temperature": 0.2,
+  "coder_temperature": 0.2,
+  "// LLM 后端切换": "全局切换 'deepseek' (云端 API，按 token 计费) 或 'ollama' (本地 OpenAI 兼容接口，零成本)。所有角色共用同一个 backend。切换 backend 后需 reload_config() 让缓存生效。",
+  "llm": {
+    "backend": "deepseek",
+    "// Ollama 配置（backend='ollama' 时生效）": "OpenAI 兼容接口地址（Ollama 默认 :11434，/v1 是 OpenAI 兼容端点）",
+    "ollama_base_url": "http://127.0.0.1:11434/v1",
+    "// 本地模型名（已部署 qwen2.5:14b-64k 与 qwen2.5:7b 两个版本）": "切换模型只需要改这一行",
+    "ollama_model": "qwen2.5:14b-64k",
+    "// Ollama 不校验 key，填任意非空字符串即可": "实际不校验",
+    "ollama_api_key": "ollama",
+    "// 调用超时（Ollama 首次加载 14B 模型约 30-60s）": "默认 120s 足够",
+    "timeout": 120,
+    "max_retries": 2
+  },
+  "// 上下文 token 阈值": "达到此 token 数触发自动压缩。DeepSeek 1M / Ollama 64K 上下文。建议设为 context_window * 0.8（DeepSeek ≈ 800000 / Ollama ≈ 52000）。当前 400000 是兜底，会被 backend 自动覆盖",
+  "llm_context_token_threshold": 400000,
+  "// Embedding 模型": "BAAI/bge-m3 多语种检索专家（1024 维，max_length 8192）。local_dir 用工程内相对路径（独立部署）",
+  "embedding_model": {
+    "name": "BAAI/bge-m3",
+    "local_dir": "./models/bge-m3",
+    "trust_remote_code": true,
+    "dim": 1024,
+    "device": "auto"
+  },
+  "// Reranker 模型": "（2026-09-03 Phase 1：schema 仍必填，但实际无消费者；按需再启用）",
+  "reranker_model": {
+    "name": "BAAI/bge-reranker-base",
+    "local_dir": "./models/bge-reranker-base"
+  },
+  "// Qdrant 配置": "所有 agent_graph 的 collection 会自动加 collection_prefix 避免与现有 agent/ 冲突",
+  "qdrant": {
+    "url": "http://127.0.0.1:6333",
+    "api_key": "${QDRANT_API_KEY}",
+    "collection_prefix": "agent_graph_"
+  },
+  "// 文档路径": "（2026-09-03 改：相对路径相对 agent_core/config.json 解析）PDF_DIR 源 PDF 共享库；EXTRACTED_DIR PDF 抽取后产物（md + images）",
+  "PDF_DIR": "../shared_pdf",
+  "EXTRACTED_DIR": "../agent_data/pdf_assets",
+  "// 三层目录": "L2_DIR 运行时缓冲层根目录；L3_DIR 第三层 JSON 索引文件位置",
+  "L2_DIR": "../agent_data/layer2_cache",
+  "L3_DIR": "../agent_data/layer3_index.json",
+  "// PDF 切分配置": "auto 自动检测语言选 chinese/english/universal",
+  "chunking": {
+    "size": 400,
+    "overlap": 60,
+    "strategy": "auto"
+  },
+  "// RAG 检索参数": "Hybrid 检索（bge-m3 dense + BM25 sparse RRF 融合）",
+  "retrieval": {
+    "top_k": 3,
+    "recall_pool": 30,
+    "mmr_lambda": 0.6
+  },
+  "// 特性开关": "graphrag 当前关闭（待实施），其他默认开启",
+  "features": {
+    "hyde": true,
+    "bm25": true,
+    "graphrag": true
+  },
+  "// 日志配置": "全量对话保存到 chatlog_path",
+  "logging": {
+    "level": "INFO",
+    "chatlog_path": "./chatlog.md"
+  }
+}

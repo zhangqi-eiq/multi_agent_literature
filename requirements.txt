@@ -1,0 +1,52 @@
+# 文献智能体 v0.2 依赖列表
+# =====================================================================
+# 与 my_literature/qdrant 项目保持一致的运行时，方便共用 conda 环境
+# 测试环境: C:\Users\wuchun\.conda\envs\torch_demo (Python 3.12)
+# =====================================================================
+
+# --- LangChain / LangGraph 主框架 -----------------------------------------
+langchain>=0.1.0
+langchain-openai>=0.0.5
+langchain-community>=0.3.0
+langgraph>=1.1           # Phase 1：从 qdrant/agent_graph 复制所需最低版本
+langgraph-checkpoint-sqlite>=3.0  # Phase 1：LangGraph SqliteSaver 持久化
+
+# --- LangSmith 调试监控 -----------------------------------------------------
+# (LangSmith 通过环境变量配置，无需额外 SDK；显式写出方便切换版本)
+
+# --- 向量检索 ---------------------------------------------------------------
+qdrant-client>=1.10.0
+sentence-transformers>=3.0.0
+transformers>=4.45.0
+torch>=2.5.0
+
+# --- 文本切分 ---------------------------------------------------------------
+langchain-text-splitters>=0.3.0
+jieba>=0.42              # Phase 1：bm25_index 中文分词
+rank-bm25>=0.2           # Phase 1：稀疏召回
+
+# --- 检索辅助 ---------------------------------------------------------------
+tiktoken>=0.7            # Phase 1：context_compressor token 计数
+colorama>=0.4            # Phase 1：Windows 终端彩色输出
+
+# --- PDF / Markdown 处理 ---------------------------------------------------
+pymupdf>=1.24.0
+python-dotenv>=1.0.0
+
+# --- 工具 -----------------------------------------------------------------
+tqdm>=4.66.0
+requests>=2.32.0
+
+# --- M0：数据库 + 鉴权基础设施 --------------------------------------------
+SQLAlchemy>=2.0         # ORM
+PyMySQL>=1.1            # MySQL 驱动
+cryptography>=42.0      # PyMySQL 推荐依赖
+alembic>=1.13           # 数据库迁移（后续接 M1/M4 用）
+bcrypt>=4.1             # 密码哈希（替代 v0.2 旧 SHA256）
+
+# --- Flask Web 框架（沿用）--------------------------------------------------
+flask>=3.0
+# flask-cors>=4.0   # 同源请求无需；若要跨域再装
+
+# --- 路由 / 适配（Phase 2 会用，本轮先标记）--------------------------------
+# sse-starlette>=2.0   # Phase 2：若改用 FastAPI 再用；Flask 走 stream_with_context 即可

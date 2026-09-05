@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}文献管理智能体{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+    <!-- M2：KaTeX 替换 MathJax（行内 \\(...\\)、块 \\[...\\] 显式 delimiters，chunk 边界安全） -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <!-- M3 P1-6：markdown-it 动态渲染（papers.js 的 _detail.md 预览） -->
+    <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js" crossorigin="anonymous"></script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>文献管理智能体</h2>
+            <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="折叠侧边栏">«</button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard.index') }}"
+               class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+                <span class="nav-icon">⌂</span>
+                <span class="nav-label">首页</span>
+            </a>
+            <a href="{{ url_for('papers.index') }}"
+               class="nav-item {% if active_page == 'papers' %}active{% endif %}">
+                <span class="nav-icon">▤</span>
+                <span class="nav-label">文献列表</span>
+            </a>
+            <a href="{{ url_for('qa.index') }}"
+               class="nav-item {% if active_page == 'qa' %}active{% endif %}">
+                <span class="nav-icon">✦</span>
+                <span class="nav-label">问答</span>
+            </a>
+            <a href="{{ url_for('settings.index') }}"
+               class="nav-item {% if active_page == 'settings' %}active{% endif %}">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-label">设置</span>
+            </a>
+            {% if current_user and current_user.role == 'admin' %}
+            <a href="{{ url_for('admin_users.users_page') }}"
+               class="nav-item {% if active_page == 'admin_users' %}active{% endif %}">
+                <span class="nav-icon">👥</span>
+                <span class="nav-label">用户管理</span>
+            </a>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-footer">
+            {% if stats is defined %}
+            <div class="sidebar-stat">
+                <span class="sidebar-stat-label">文献数量</span>
+                <span class="sidebar-stat-value">{{ stats.paper_count }}</span>
+            </div>
+            {% endif %}
+            <div class="sidebar-status">
+                {% if config and config.is_configured() %}
+                <span class="status-pill status-ok">✓ 已配置</span>
+                {% else %}
+                <span class="status-pill status-warn">⚠ 未配置</span>
+                {% endif %}
+            </div>
+            {% if current_user %}
+            <div class="sidebar-user">
+                <span class="sidebar-user-label">登录身份</span>
+                <span class="sidebar-user-name">{{ current_user.username }}{% if current_user.role == 'admin' %} · 管理员{% endif %}</span>
+            </div>
+            <a class="btn btn-ghost btn-sm btn-block" href="{{ url_for('auth.logout') }}">⤴ 退出登录</a>
+            {% endif %}
+            <p class="sidebar-version">v1.0 · 文献管理智能体</p>
+        </div>
+    </aside>
+
+    <button class="sidebar-expand" id="sidebar-expand" type="button" aria-label="展开侧边栏">»</button>
+
+    <main class="main-content">
+        <header class="page-header">
+            {% block page_header %}
+            <h1 class="page-title">{% block page_title %}{% endblock %}</h1>
+            <p class="page-subtitle">{% block page_subtitle %}{% endblock %}</p>
+            {% endblock %}
+        </header>
+
+        <section class="page-body">
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

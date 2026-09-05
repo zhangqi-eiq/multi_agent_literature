@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 · 文献管理智能体</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 60%, #ffffff 100%);
+        }
+        .login-shell {
+            width: min(420px, 92vw);
+            background: var(--color-bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+            border: 1px solid var(--color-border);
+            padding: 36px;
+        }
+        .login-shell h1 {
+            margin: 0 0 4px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        .login-shell p.sub {
+            margin: 0 0 24px;
+            color: var(--color-text-soft);
+            font-size: 13px;
+        }
+        .login-shell .form-field { margin-bottom: 14px; }
+        .login-shell button[type="submit"] { margin-top: 8px; }
+        .login-error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+        .login-hint {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--color-border);
+            color: var(--color-text-faint);
+            font-size: 12px;
+            text-align: center;
+        }
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <main class="login-shell">
+        <div class="login-brand">📚 文献管理智能体</div>
+        <h1>登录</h1>
+        <p class="sub">请输入账号与密码以访问系统</p>
+
+        {% if error %}
+        <div class="login-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('auth.login') }}">
+            <div class="form-field">
+                <label for="username">账号</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    value="{{ username }}"
+                    autocomplete="username"
+                    autofocus
+                    required
+                />
+            </div>
+
+            <div class="form-field">
+                <label for="password">密码</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                />
+            </div>
+
+            <div class="form-field" style="flex-direction: row; align-items: center; gap: 8px;">
+                <input type="checkbox" id="remember" name="remember" style="width: 16px; height: 16px;" />
+                <label for="remember" style="margin: 0;">记住我</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">登 录</button>
+        </form>
+
+        {% if allow_register %}
+        <p class="login-hint">
+            还没有账号？<a href="{{ url_for('auth.register') }}">立即注册</a>
+        </p>
+        {% else %}
+        <p class="login-hint">默认管理员账号 / 密码：<strong>123 / 123</strong>（首次登录后请修改密码）</p>
+        {% endif %}
+    </main>
+</body>
+</html>

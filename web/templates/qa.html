@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}问答 · 文献管理智能体{% endblock %}
+
+{% block page_title %}💬 问答{% endblock %}
+{% block page_subtitle %}与主控/文献阅读/代码阅读智能体对话{% endblock %}
+
+{% block content %}
+{% if not config.is_configured() %}
+<div class="empty-state">
+    <p>⚠ 请先完成设置后再使用此功能。</p>
+    <a class="btn btn-primary" href="{{ url_for('settings.index') }}">前往设置</a>
+</div>
+{% else %}
+<div class="qa-layout">
+    <aside class="conv-sidebar" id="conv-sidebar">
+        <div class="conv-sidebar-header">
+            <button type="button" class="btn btn-primary btn-sm btn-block" id="new-conv-btn">＋ 新对话</button>
+        </div>
+        <ul class="conv-list" id="conv-list">
+            <li class="conv-empty">加载中...</li>
+        </ul>
+        <div class="conv-sidebar-footer">
+            <button type="button" class="btn btn-ghost btn-sm btn-block" id="show-archived-btn">📦 已归档</button>
+        </div>
+    </aside>
+
+    <div class="qa-main">
+<div class="qa-thread" id="qa-thread">
+    <div class="qa-empty">
+        <p>👋 您好！我是文献管理智能体，可以回答您关于文献库中任何论文的问题。</p>
+        <p>💡 例如：'介绍一下所有文献'、'哪些论文有开源代码'、'详细解释某篇论文'。</p>
+    </div>
+</div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Phase 4 hotfix (2026-09-04): route-banner 与 composer 同级，fixed 在 composer 上方
+     不再放 .qa-main 里，否则会跟着 qa-thread 滚动显示成"输入框下的状态条" -->
+<div id="route-banner" class="route-banner" style="display:none;"></div>
+
+<!-- Phase 4 (2026-09-04): 悬浮输入框 —— 移出 .qa-main，固定定位，水平居中于非侧栏区域 -->
+<div class="qa-composer" id="qa-composer">
+    <div class="qa-composer-inner">
+        <textarea id="qa-input" placeholder="输入您的问题..." rows="1"></textarea>
+        <div class="actions">
+            <div class="actions-buttons">
+                <button type="button" id="qa-send" class="btn btn-primary">发送</button>
+                <button type="button" id="qa-stop" class="btn btn-ghost" disabled>停止</button>
+                <button type="button" id="clear-chat" class="btn btn-ghost" title="清空当前对话">🗑</button>
+            </div>
+            <p class="help-text" id="qa-status">Enter 发送 · Shift+Enter 换行</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    window.__KNOWLEDGE_CONTEXT__ = {{ knowledge_context | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/qa.js') }}"></script>
+{% endblock %}

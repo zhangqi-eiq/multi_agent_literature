@@ -1,0 +1,103 @@
+# ============================================================
+# literature_agent_v0.2 .gitignore
+# 创建于 2026-09-03（Phase 0）
+# ============================================================
+
+# --- 密钥 / 凭证（绝不入库）---
+.env
+.env.*
+!.env.example
+*.env.local
+api_key.txt
+
+# --- 模型权重（不入库；部署时单独下载或拷贝）---
+agent_core/models/
+models
+# --- 嵌入的 git 仓库（从 qdrant 复制 bge-m3 时带过来的 .git）---
+*/.git/
+agent_core/models/*/.git/
+
+# --- Node / 前端构建产物 ---
+node_modules/
+
+# --- Python 构建产物 ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# --- 运行时数据 / 数据库 ---
+*.db
+*.sqlite
+*.sqlite3
+*-shm
+*-wal
+agent_data/checkpoints.db
+agent_core/checkpoints.db
+agent_data/users/
+agent_data/jobs.json
+agent_data/pending_kg.json
+data/users.json
+data/users.json.bak
+data/mineru_api_key.txt
+
+# --- 日志 / 临时 ---
+logs/
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- IDE / 编辑器 ---
+.vscode/
+!.vscode/settings.json.example
+.idea/
+*.iml
+
+# --- Claude Code 本地配置（不入仓）---
+.claude/
+
+# --- 用户私有目录（Phase 8 启用，此处先声明避免误提交）---
+data/users/
+user_parsed_test/
+user_pdf/
+user_parsed/
+user_code/
+
+# ============================================================
+# 例外：这些路径虽然在上面被忽略，但本工程明确要跟踪
+# ============================================================
+# 共享 PDF 目录与 shared_pdf/ 下的 PDF 走 Git LFS（见 .gitattributes）
+!shared_pdf/
+!shared_pdf/*.pdf
+
+# agent_data/ 下的「库数据」要入库（共享 layer3、layer2 cache、pdf_assets）
+!agent_data/layer3_index.json
+!agent_data/layer2_cache/
+!agent_data/pdf_assets/
+
+# 配置 / 文档 / 脚本
+!config.json
+!requirements.txt
+!main.py
+!README.md
+!DEPLOY.md
+!schedule.md
+!agents/
+!core/
+!retrieval/
+!workflow/
+!web/
+!scripts/
+!tests/
+!docs/

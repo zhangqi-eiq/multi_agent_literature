@@ -1,0 +1,31 @@
+{
+  "controller_model": {
+    "api_key": "${DEEPSEEK_API_KEY}",
+    "model": "deepseek-v4-flash",
+    "base_url": "https://api.deepseek.com/v1"
+  },
+  "reader_model": {
+    "api_key": "${DEEPSEEK_API_KEY}",
+    "model": "deepseek-v4-flash",
+    "base_url": "https://api.deepseek.com/v1"
+  },
+  "coder_model": {
+    "api_key": "${DEEPSEEK_API_KEY}",
+    "model": "deepseek-v4-flash",
+    "base_url": "https://api.deepseek.com/v1"
+  },
+  "papers_dir": "G:\\project\\literature_agent_v0.2\\user_pdf",
+  "output_dir": "G:\\project\\literature_agent_v0.2\\data",
+  "code_dir": "G:\\project\\literature_agent_v0.2\\user_code",
+  "max_abstract_length": 2000,
+  "similarity_threshold": 0.6,
+  "llm_temperature": 0.3,
+  "llm_max_tokens": 50000,
+  "pdf_parser_backend": "auto",
+  "mineru_api_key": "",
+  "mineru_api_key_file": "",
+  "mineru_language": "en",
+  "mineru_model_version": "pipeline",
+  "mineru_enable_formula": true,
+  "mineru_enable_table": true
+}

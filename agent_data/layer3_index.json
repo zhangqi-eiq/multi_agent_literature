@@ -1,0 +1,151 @@
+{
+  "文献数量": 5,
+  "contextgs": {
+    "标题": "ContextGS: Compact 3D Gaussian Splatting with Anchor Level Context Model",
+    "作者": [
+      "Yufei Wang",
+      "Zhihao Li",
+      "Lanqing Guo",
+      "Wenhan Yang",
+      "Alex C. Kot",
+      "Bihan Wen"
+    ],
+    "摘要": "Recently, 3D Gaussian Splatting (3DGS) has become a promising framework for novel view synthesis, offering fast rendering speeds and high fidelity. However, the large number of Gaussians and their associated attributes require effective compression techniques. Existing methods primarily compress neural Gaussians individually and independently, i.e., coding all the neural Gaussians at the same time, with little design for their interactions and spatial dependence. Inspired by the effectiveness of the context model in image compression, we propose the first autoregressive model at the anchor level for 3DGS compression in this work. We divide anchors into different levels and the anchors that are not coded yet can be predicted based on the already coded ones in all the coarser levels, leading to more accurate modeling and higher coding efficiency. To further improve the efficiency of entropy coding, e.g., to code the coarsest level with no already coded anchors, we propose to introduce a low-dimensional quantized feature as the hyperprior for each anchor, which can be effectively compressed. Our work pioneers the context model in the anchor level for 3DGS representation, yielding an impressive size reduction of over 100 times compared to vanilla 3DGS and 15 times compared to the most recent state-of-the-art work Scaffold-GS, while achieving comparable or even higher rendering quality.",
+    "关键词": null,
+    "细分领域": [
+      "3D高斯溅射",
+      "压缩",
+      "自回归上下文模型"
+    ],
+    "论文主要方法": "提出首个锚点级自回归模型用于3DGS压缩。将锚点划分为不同层级，尚未编码的锚点由所有更粗层级中已编码的锚点预测，从而更准确建模锚点间空间依赖并提高编码效率。为进一步提升熵编码效率，对每个锚点引入低维量化特征作为超先验，并对其进行有效压缩。该方法在锚点层面减少空间冗余，相比Scaffold-GS在渲染质量与速度提升的同时显著降低存储大小。",
+    "性能指标总结": "Fig.1中Scaffold-GS为PSNR 24.50dB/248MB，ContextGS为PSNR 25.08dB/21.81MB，约10倍压缩；摘要报告相比原始3DGS体积减少超100倍，相比Scaffold-GS减少15倍，渲染质量相当或更高。",
+    "原始文献路径": "G:\\ai_proj\\literature_agent_v0.2\\shared_pdf\\ContextGS.pdf",
+    "详细方法解释路径": null,
+    "是否开源": null,
+    "开源链接": null,
+    "是否已有详细解释md": false,
+    "代码详细路径": null,
+    "章节数": 14,
+    "Qdrant_collection": "agent_graph_contextgs",
+    "scanned_at": "2026-09-05 08:30:29"
+  },
+  "depth_any_v2": {
+    "标题": "Depth Anything V2",
+    "作者": [
+      "Lihe Yang",
+      "Bingyi Kang",
+      "Zilong Huang",
+      "Zhen Zhao",
+      "Xiaogang Xu",
+      "Jiashi Feng",
+      "Hengshuang Zhao"
+    ],
+    "摘要": "This work presents Depth Anything V2. Without pursuing fancy techniques, we aim to reveal crucial findings to pave the way towards building a powerful monocular depth estimation model. Notably, compared with V1 [89], this version produces much finer and more robust depth predictions through three key practices: 1) replacing all labeled real images with synthetic images, 2) scaling up the capacity of our teacher model, and 3) teaching student models via the bridge of large-scale pseudo-labeled real images. Compared with the latest models [31] built on Stable Diffusion, our models are significantly more efficient (more than 10× faster) and more accurate. We offer models of different scales (ranging from 25M to 1.3B params) to support extensive scenarios. Benefiting from their strong generalization capability, we fine-tune them with metric depth labels to obtain our metric depth models. In addition to our models, considering the limited diversity and frequent noise in current test sets, we construct a versatile evaluation benchmark with precise annotations and diverse scenes to facilitate future research.",
+    "关键词": null,
+    "细分领域": [
+      "单目深度估计",
+      "基础模型"
+    ],
+    "论文主要方法": "本文提出Depth Anything V2，通过三个关键实践提升单目深度估计：1）用合成图像替代所有标注真实图像；2）扩大教师模型容量；3）通过大规模伪标注真实图像作为桥梁训练学生模型。模型参数从25M到1.3B，具备高效性和强泛化能力，并可通过度量深度标签微调得到度量深度模型。",
+    "性能指标总结": "在作者提出的基准上，Ours-Large准确率97.1%，Ours-Small 95.3%，优于Marigold (86.8%) 和DepthFM (85.8%)；同时推理速度比基于Stable Diffusion的模型快10倍以上。",
+    "原始文献路径": "G:\\ai_proj\\literature_agent_v0.2\\shared_pdf\\depth_any_v2.pdf",
+    "详细方法解释路径": null,
+    "是否开源": null,
+    "开源链接": null,
+    "是否已有详细解释md": false,
+    "代码详细路径": null,
+    "章节数": 30,
+    "Qdrant_collection": "agent_graph_depth_any_v2",
+    "scanned_at": "2026-09-05 08:30:29"
+  },
+  "diff-gs": {
+    "标题": "L3DG: Latent 3D Gaussian Diffusion",
+    "作者": [
+      "BARBARA ROESSLE",
+      "NORMAN MÜLLER",
+      "LORENZO PORZI",
+      "SAMUEL ROTA BULÒ",
+      "PETER KONTSCHIEDER",
+      "ANGELA DAI",
+      "MATTHIAS NIESSNER"
+    ],
+    "摘要": "We propose L3DG, the first approach for generative 3D modeling of 3D Gaussians through a latent 3D Gaussian diffusion formulation. This enables effective generative 3D modeling, scaling to generation of entire room-scale scenes which can be very efficiently rendered. To enable effective synthesis of 3D Gaussians, we propose a latent diffusion formulation, operating in a compressed latent space of 3D Gaussians. This compressed latent space is learned by a vector-quantized variational autoencoder (VQ-VAE), for which we employ a sparse convolutional architecture to efficiently operate on room-scale scenes. This way, the complexity of the costly generation process via diffusion is substantially reduced, allowing higher detail on object-level generation, as well as scalability to large scenes. By leveraging the 3D Gaussian representation, the generated scenes can be rendered from arbitrary viewpoints in real-time. We demonstrate that our approach significantly improves visual quality over prior work on unconditional object-level radiance field synthesis and showcase its applicability to room-scale scene generation.",
+    "关键词": "Generative 3D scene modeling, 3D gaussian splatting, latent diffusion",
+    "细分领域": [
+      "3D生成建模",
+      "3D高斯泼溅",
+      "潜在扩散"
+    ],
+    "论文主要方法": "提出L3DG，一种基于潜在3D高斯扩散的生成式3D建模方法。通过向量量化变分自编码器（VQ-VAE）将3D高斯压缩到稀疏潜在空间，使用稀疏卷积架构高效处理房间尺度场景。扩散模型在该压缩潜在空间中运行，显著降低生成复杂度，支持从物体级到房间级场景的高保真生成，并能利用3D高斯表示实现实时任意视角渲染。",
+    "性能指标总结": "与DiffRF在PhotoShape数据集上相比，FID指标提升约45%。",
+    "原始文献路径": "G:\\ai_proj\\literature_agent_v0.2\\shared_pdf\\diff-gs.pdf",
+    "详细方法解释路径": null,
+    "是否开源": null,
+    "开源链接": null,
+    "是否已有详细解释md": false,
+    "代码详细路径": null,
+    "章节数": 11,
+    "Qdrant_collection": "agent_graph_diff-gs",
+    "scanned_at": "2026-09-05 08:30:29"
+  },
+  "dogaussian": {
+    "标题": "DOGS: Distributed-Oriented Gaussian Splatting for Large-Scale 3D Reconstruction Via Gaussian Consensus",
+    "作者": [
+      "Yu Chen",
+      "Gim Hee Lee"
+    ],
+    "摘要": "The recent advances in 3D Gaussian Splatting (3DGS) show promising results on the novel view synthesis (NVS) task. With its superior rendering performance and high-fidelity rendering quality, 3DGS is excelling at its previous NeRF counterparts. The most recent 3DGS method focuses either on improving the instability of rendering efficiency or reducing the model size. On the other hand, the training efficiency of 3DGS on large-scale scenes has not gained much attention. In this work, we propose DOGS, a method that trains 3DGS distributedly. Our method first decomposes a scene into K blocks and then introduces the Alternating Direction Method of Multipliers (ADMM) into the training procedure of 3DGS. During training, our DOGS maintains one global 3DGS model on the master node and K local 3DGS models on the slave nodes. The K local 3DGS models are dropped after training and we only query the global 3DGS model during inference. The training time is reduced by scene decomposition, and the training convergence and stability are guaranteed through the consensus on the shared 3D Gaussians. Our method accelerates the training of 3DGS by 6+ times when evaluated on large-scale scenes while concurrently achieving state-of-the-art rendering quality. Our code is publicly available at https://github.com/AIBluefisher/DOGS.",
+    "关键词": null,
+    "细分领域": [
+      "大规模3D重建",
+      "高斯泼溅"
+    ],
+    "论文主要方法": "本文提出DOGS，一种分布式训练3DGS的方法。首先将场景分解为K个块，并在训练中引入交替方向乘子法（ADMM）。训练时在主节点维护一个全局3DGS模型，在从节点维护K个局部3DGS模型；通过共享3D高斯的一致性约束，每个迭代结束时收集局部模型并更新全局模型，再广播回各节点规范局部训练，从而保证收敛。推理时仅使用全局模型，训练时间可减少6倍以上。",
+    "性能指标总结": "训练时间相比原始3DGS减少6倍以上，同时达到最先进的渲染质量。",
+    "原始文献路径": "G:\\ai_proj\\literature_agent_v0.2\\shared_pdf\\Dogaussian.pdf",
+    "详细方法解释路径": null,
+    "是否开源": null,
+    "开源链接": null,
+    "是否已有详细解释md": false,
+    "代码详细路径": null,
+    "章节数": 26,
+    "Qdrant_collection": "agent_graph_dogaussian",
+    "scanned_at": "2026-09-05 08:30:29"
+  },
+  "3d-hgs": {
+    "标题": "3D-HGS: 3D Half-Gaussian Splatting",
+    "作者": [
+      "Haolin Li",
+      "Jinyang Liu",
+      "Mario Sznaier",
+      "Octavia Camps"
+    ],
+    "摘要": "Photo-realistic 3D Reconstruction is a fundamental problem in 3D computer vision. This domain has seen considerable advancements owing to the advent of recent neural rendering techniques. These techniques predominantly aim to focus on learning volumetric representations of 3D scenes and refining these representations via loss functions derived from rendering. Among these, 3D Gaussian Splatting (3D-GS) has emerged as a significant method, surpassing Neural Radiance Fields (NeRFs). 3D-GS uses parameterized 3D Gaussians for modeling both spatial locations and color information, combined with a tile-based fast rendering technique. Despite its superior rendering performance and speed, the use of 3D Gaussian kernels has inherent limitations in accurately representing discontinuous functions, notably at edges and corners for shape discontinuities, and across varying textures for color discontinuities. To address this problem, we propose to employ 3D Half-Gaussian (3D-HGS) kernels, which can be used as a plug-and-play kernel. Our experiments demonstrate their capability to improve the performance of current 3D-GS related methods and achieve state-of-the-art rendering performance on various datasets without compromising rendering speed. The code and trained models are available at here.",
+    "Qdrant_collection": "agent_graph_3d-hgs",
+    "原始文献路径": "G:\\ai_proj\\literature_agent_v0.2\\shared_pdf\\3d-hgs.pdf",
+    "RAG_chunks": 137,
+    "extracted_at": "2026-09-02 20:59:39",
+    "关键词": [
+      "3D Gaussian Splatting",
+      "Half-Gaussian",
+      "3D Reconstruction",
+      "Novel View Synthesis",
+      "Neural Rendering"
+    ],
+    "细分领域": [
+      "3D重建",
+      "神经渲染",
+      "高斯溅射",
+      "视图合成"
+    ],
+    "论文主要方法": "本文提出一种新颖的可插拔重建核——3D Half-Gaussian（3D-HGS），用于替代传统3D Gaussian Splatting（3D-GS）中的完整高斯核。3D-GS采用各向异性3D高斯建模场景，但其在物体边缘、角落及纹理丰富区域难以精确表示不连续函数，导致重建质量下降。本文通过引入具有分割平面的3D半高斯核，将每个完整高斯分裂为两个半高斯，利用对称配对机制可无缝还原原始完整高斯，从而在保留原方法框架和参数的基础上增强对高频不连续信息的捕捉能力。该方法在训练和渲染流程中仍采用基于瓦片的快速光栅化，不牺牲渲染速度。同时，学习到的分割平面法线还可用于改善场景表面法线的估计。该核可直接嵌入现有基于3D高斯核的方法，是一个即插即用的通用改进模块，核心技术贡献包括：首次提出半高斯核用于3D场景重建、保持原始3D-GS关键参数与渲染效率、并通过分割平面学习了更好的表面几何表示。",
+    "性能指标总结": "在MipNeRF-360、Tanks & Temples和Deep Blending等多个公开数据集上，采用3D Half-Gaussian重建核的方法取得了最先进的渲染性能（SOTA），相比原始3D-GS及相关改进方法在PSNR、SSIM等指标上均有提升，同时保持实时渲染速度不受影响。部分定性和定量实验表明，该方法在边缘和纹理细节方面重建效果更佳。",
+    "章节数": 18,
+    "是否开源": true,
+    "开源链接": "",
+    "scanned_at": "2026-09-05 08:30:29",
+    "详细方法解释路径": null,
+    "是否已有详细解释md": false,
+    "代码详细路径": null
+  }
+}
