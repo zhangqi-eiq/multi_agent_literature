@@ -116,7 +116,7 @@ literature_agent_v0.2/
 | 用户管理 | ✅ | ❌ 403 |
 | **论文可见性** | **所有 5 篇** | **所有 5 篇**（Phase 3a 撤销 ACL）|
 
-**api_key 脱敏规则**：非 admin 时 `sk-c5f9085b8c3b4b83af55b2838abc1869` → `sk-c***1869`
+**api_key 脱敏规则**：非 admin 时 `sk-xxxxxxxxxxx` → `sk-c***1869`
 
 ---
 
